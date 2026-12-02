@@ -664,6 +664,9 @@ const karty = wymagaj('utils/karty.js');
   sprawdz(kolejnoscOdpowiedzi.join(',') === 'defer,edit', '„Przyjmij” potwierdza kliknięcie od razu (bez limitu 3 s Discorda)');
   await bezpiecznie('ponowne przyjęcie', () => znajdz('sad:przyjmij:2')(atrapa('sad:przyjmij:2', staff, { user: { id: 'INNY_SEDZIA' } })));
   sprawdz(db.prepare('SELECT sedzia_id FROM sprawy WHERE id = 2').get().sedzia_id === 'SEDZIA_OK', 'sędzia się nie zmienia');
+  sprawdz(!sad.nadacRoleSedziego(staff), 'staff przyjmujący sprawę nie dostaje roli Sędzia');
+  sprawdz(sad.nadacRoleSedziego(gracz), 'sędzia spoza staffu dostaje rolę Sędzia');
+  sprawdz(!sad.nadacRoleSedziego(null), 'brak członka = brak roli');
   const kartaSprawy = JSON.stringify(karty.kartaSprawy({ sprawa: { ...db.prepare('SELECT * FROM sprawy WHERE id = 2').get(), status: 'wyrok', werdykt: 'w', kara: 'k' } }).components[0].toJSON());
   sprawdz(!kartaSprawy.includes('sad:odwol'), 'po wyroku nie ma przycisku odwołania');
 
