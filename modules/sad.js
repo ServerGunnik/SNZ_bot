@@ -163,11 +163,16 @@ async function zdejmijRoleSedziego(guild, userId, sprawa) {
   }
 }
 
+// Staff ma już dostęp do spraw, więc rola Sędzia jest mu zbędna - dostają ją tylko sędziowie spoza staffu
+function nadacRoleSedziego(czlonek) {
+  return !!czlonek && !jestStaff(czlonek);
+}
+
 // Nadanie/odebranie roli Sędzia i dostępu do kanału sprawy
 async function ustawSedziego(guild, sprawa, userId, wlacz) {
   if (wlacz && config.role.sedzia.length) {
     const czlonek = await guild.members.fetch(userId).catch(() => null);
-    if (czlonek) {
+    if (nadacRoleSedziego(czlonek)) {
       for (const id of config.role.sedzia) {
         await czlonek.roles.add(id, `Sędzia sprawy ${sprawa.numer}`).catch(() => {});
       }
@@ -217,7 +222,9 @@ async function onPrzyjmij(interaction) {
 
   const istniejace = config.role.sedzia.filter(id => interaction.guild.roles.cache.has(id));
   const brakujace = config.role.sedzia.filter(id => !interaction.guild.roles.cache.has(id));
-  const rolaOpis = !config.role.sedzia.length
+  const rolaOpis = !nadacRoleSedziego(interaction.member)
+    ? '_nie nadano — staff nie potrzebuje roli Sędzia_'
+    : !config.role.sedzia.length
     ? 'brak konfiguracji (ustaw ROLA_SEDZIA w .env)'
     : istniejace.length
       ? istniejace.map(id => `<@&${id}>`).join(' ') +
@@ -784,4 +791,5 @@ module.exports = {
   rejestruj, zamknijSprawe, zmienSedziego, konfliktInteresow, idPozwanego, panstwaUzytkownika,
   stanCooldownu, zdejmijCooldown, kategoriaSpraw, przypiszProkuratora,
   znajdzSprawe, mozeProwadzicSprawe, stanWykonania, oznaczSplate, idKary, idSplaty, dodajKare, dodajUczestnika,
+  nadacRoleSedziego,
 };

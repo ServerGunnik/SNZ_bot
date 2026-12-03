@@ -145,4 +145,13 @@ module.exports = [
     ],
     opis: 'Przyciski anonimowych ankiet pokazują teraz sam tekst odpowiedzi, bez liter-emoji. Komenda się nie zmieniła — odpowiedzi wpisujesz jak dotąd, np. `Tak|Nie|Nie wiem`.',
   },
+  {
+    id: '2026-12-02-sedzia-staff-bez-roli',
+    data: '2026-12-02',
+    tytul: 'Rola Sędzia tylko dla sędziów spoza staffu',
+    naprawiono: [
+      'Staff, który przyjął sprawę sądową, niepotrzebnie dostawał rolę **Sędzia** — teraz jej nie dostaje',
+    ],
+    opis: 'Staff prowadzi sprawę jak dotąd (dostęp do kanału sprawy, wyrok, kary), tylko bez dodatkowej roli. Sędzia spoza staffu nadal dostaje rolę na czas sprawy. W logach sądu przy przyjęciu sprawy widać, czy rola została nadana.',
+  },
 ];
