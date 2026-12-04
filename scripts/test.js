@@ -112,6 +112,28 @@ const karty = wymagaj('utils/karty.js');
   }
 
   // ---------------------------------------------------------------------
+  sekcja('Rejestracja komend przy starcie');
+  {
+    const { zaladujKomendy, zarejestrujKomendy } = wymagaj('handlers/commandHandler.js');
+    const wyslane = [];
+    const klient = { application: { commands: { set: async (lista, guild) => { wyslane.push({ lista, guild }); return { size: lista.length }; } } } };
+    const cicho = console.log;
+    console.log = () => {};
+    zaladujKomendy(klient);
+    await bezpiecznie('rejestracja komend', () => zarejestrujKomendy(klient, 'GILDIA'));
+    const bezGildii = await zarejestrujKomendy(klient, '').catch(() => 'blad');
+    console.log = cicho;
+    sprawdz(wyslane.length === 1 && wyslane[0].guild === 'GILDIA', 'komendy wysłane do Discorda dla serwera z GUILD_ID');
+    const wyslanaLista = wyslane[0]?.lista || [];
+    sprawdz(wyslanaLista.length === nazwyKomend.size, 'wysłano wszystkie komendy z katalogu commands');
+    const recru = wyslanaLista.find(k => k.name === 'recru');
+    sprawdz(recru?.options?.some(o => o.name === 'panel'), '/recru panel trafia do Discorda przy starcie');
+    sprawdz(bezGildii === null, 'bez GUILD_ID rejestracja jest pomijana bez błędu');
+    const ready = fs.readFileSync(path.join(KORZEN, 'events', 'ready.js'), 'utf8');
+    sprawdz(ready.includes('zarejestrujKomendy'), 'ready.js rejestruje komendy przy starcie');
+  }
+
+  // ---------------------------------------------------------------------
   sekcja('Ankiety');
   {
     const ankiety = wymagaj('modules/ankiety.js');

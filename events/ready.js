@@ -11,6 +11,10 @@ module.exports = {
       status: 'online',
     });
 
+    await require('../handlers/commandHandler.js')
+      .zarejestrujKomendy(client, require('../config.js').guildId)
+      .catch((e) => console.error('[ready] rejestracja komend', e));
+
     // Zaplanuj cykliczne zadania
     const { uruchomZadaniaCykliczne } = require('../modules/listy-goncze.js');
     uruchomZadaniaCykliczne(client);

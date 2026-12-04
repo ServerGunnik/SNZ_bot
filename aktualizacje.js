@@ -154,4 +154,13 @@ module.exports = [
     ],
     opis: 'Staff prowadzi sprawę jak dotąd (dostęp do kanału sprawy, wyrok, kary), tylko bez dodatkowej roli. Sędzia spoza staffu nadal dostaje rolę na czas sprawy. W logach sądu przy przyjęciu sprawy widać, czy rola została nadana.',
   },
+  {
+    id: '2026-12-04-auto-rejestracja-komend',
+    data: '2026-12-04',
+    tytul: 'Nowe komendy pojawiają się same',
+    naprawiono: [
+      'Nowe komendy (np. `/recru panel` do formularza rekrutacyjnego) nie pojawiały się na liście, dopóki ktoś ręcznie nie uruchomił `npm run deploy`',
+    ],
+    opis: 'Bot przy każdym starcie sam wysyła Discordowi aktualną listę komend. Po wgraniu nowej wersji wystarczy restart. Jeśli lista od razu się nie odświeży, pomaga Ctrl+R w Discordzie.',
+  },
 ];
