@@ -18,4 +18,17 @@ function zaladujKomendy(client) {
   }
 }
 
-module.exports = { zaladujKomendy };
+// Przy starcie bot sam wysyła listę komend do Discorda, więc nowe komendy (np. /recru panel)
+// pojawiają się po samym wgraniu kodu i restarcie - bez ręcznego `npm run deploy`.
+async function zarejestrujKomendy(client, guildId) {
+  if (!guildId) {
+    console.warn('[commands] brak GUILD_ID w .env - pomijam rejestrację komend w Discordzie');
+    return null;
+  }
+  const lista = [...client.commands.values()].map(k => k.data.toJSON());
+  const wynik = await client.application.commands.set(lista, guildId);
+  console.log(`[commands] zarejestrowano w Discordzie ${wynik.size} komend`);
+  return wynik;
+}
+
+module.exports = { zaladujKomendy, zarejestrujKomendy };
